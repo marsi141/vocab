@@ -1,0 +1,33 @@
+
+#main{
+    text-align: center ;
+    border:solid;
+    border-color: black;
+    border-width: 0.1px;
+    padding: 30px 20px;
+    
+}
+#heading{
+
+    
+    font-size: 1.5em;
+}
+
+#input{
+    border-radius: 15px;
+    padding: 10px 20px;
+    font-size: 1.5em;
+}
+#search{
+     padding: 10px 20px;
+     font-size: 1.5em;
+     cursor: pointer;
+     border-radius: 15px;
+}
+#random{
+    padding: 10px 20px;
+    font-size: 1.5em;
+    width: 27.5%;
+    border-radius: 15px;
+    cursor: pointer;
+}
