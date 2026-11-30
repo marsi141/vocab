@@ -1,12 +1,11 @@
 const input=document.getElementById("input");
 const search=document.getElementById("search");
 const random=document.getElementById("random");
-const history=document.getElementById("history");
 const display=document.getElementById("display");
 
 //listing few words for the random button
 
-const words= ["ephemeral", "pragmatic", "resilient", "candid", "eloquent","tenacious", "vivid", "lucid", "ennui", "vindicate", "exacerbate", "conundrum","articulate", "bolster", "intricate", "prudent", "tangible", "astute", "foster", "delineate" ]
+const words= ["ephemeral", "pragmatic", "resilient", "candid", "eloquent","tenacious", "vivid", "lucid", "ennui", "vindicate", "conundrum","articulate", "bolster", "intricate", "tangible", "astute", "foster", "delineate", "prudent", "exacerbate" ]
 
 // for fetching definitions from the API
 
@@ -14,20 +13,20 @@ async function definition(word) {
 
 
 
-    display.value="Loading...";
+    display.textContent="Loading...";
     const response=await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + word);
     const data= await response.json();
 
     if (data.title === "No Definitions Found"){
 
-        display.value="Word not found!";
+        display.textContent="Word not found!";
         return;
 
 
     }
 
     const definition = data[0].meanings[0].definitions[0].definition;
-    display.value=word + ": " + definition;
+    display.textContent=word + ": " + definition;
 }
 
 search.addEventListener("click", function(){
