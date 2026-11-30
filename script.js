@@ -48,3 +48,13 @@ random.addEventListener("click", function(){
     definition(selectedWord);
 
 });
+
+input.addEventListener("keydown",function(event){
+
+
+    if (    event.key=="Enter"){
+
+
+            search.click();
+    }
+});
