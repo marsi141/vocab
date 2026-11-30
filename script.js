@@ -1,10 +1,51 @@
 const input=document.getElementById("input");
 const search=document.getElementById("search");
-const random=document.getElementById("random")
-const history=document.getElementById("history")
-
+const random=document.getElementById("random");
+const history=document.getElementById("history");
+const display=document.getElementById("display");
 
 //listing few words for the random button
 
-const words= [
-]
+const words= ["ephemeral", "pragmatic", "resilient", "candid", "eloquent","tenacious", "vivid", "lucid", "ennui", "vindicate", "exacerbate", "conundrum","articulate", "bolster", "intricate", "prudent", "tangible", "astute", "foster", "delineate" ]
+
+// for fetching definitions from the API
+
+async function definition(word) {
+
+
+
+    display.value="Loading...";
+    const response=await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + word);
+    const data= await response.json();
+
+    if (data.title === "No Definitions Found"){
+
+        display.value="Word not found!";
+        return;
+
+
+    }
+
+    const definition = data[0].meanings[0].definitions[0].definition;
+    display.value=word + ": " + definition;
+}
+
+search.addEventListener("click", function(){
+
+    const typedWord=input.value.trim()
+    if (typedWord !== ""){
+        definition(typedWord);    }
+
+});
+
+// make the random button working
+
+random.addEventListener("click", function(){
+
+
+    const random= Math.floor(Math.random()*words.length);
+    const selectedWord = words[random];
+    input.value=selectedWord;
+    definition(selectedWord);
+
+});
