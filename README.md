@@ -6,5 +6,15 @@ AI usage: I was not familiar with linking api to a website so learnt it from ai 
 
 Use Case: I keep checking the dictionary during my english class and thought why not build a dictionary myself and use my own dictionary during the class.
 
+What it does: It gives the meaning of whichever english word u submit.
+
+How to use:![alt text](image-1.png)
+Step 1: Click on the "Enter a word..." section 
+Step2: Enter the word whose meaning u want to know
+Step 3: Click on "Search"
+
+Theres also a feature where u can learn a random word by clicking on the "Discover Random Word" option.
+
+
 Screenshot:
 ![alt text](image.png)
